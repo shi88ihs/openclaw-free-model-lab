@@ -1,0 +1,13 @@
+services:
+  openclaw-model-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+    # Optional: mount a custom catalog without rebuilding (advanced)
+    # volumes:
+    #   - ./src/data/models.json:/app/src/data/models.json:ro
